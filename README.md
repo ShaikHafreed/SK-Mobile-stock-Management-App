@@ -24,6 +24,7 @@ Built with `flutter build apk --release` from `sk_mobiles/`; output lands at `sk
 - **Billing** — GST-calculated bills with a preview screen and one-tap WhatsApp bill sharing
 - **Excel import/export** — per-category or full-inventory reports, downloadable to device
 - **Global search** with debounced queries and filter chips
+- **Sales book** — daily sales, PhonePe and profit, with totals per shop month (11th to the 10th of the next month) and across all months
 - **Activity logs** — full audit trail of who changed what
 - **Auth** — username/password (JWT), Google Sign-In, and phone OTP, with admin/staff roles
 - **Dashboard** — live stock stats, low-stock alerts, quick actions
@@ -48,7 +49,7 @@ Built with `flutter build apk --release` from `sk_mobiles/`; output lands at `sk
 │   ├── api/index.py          → Vercel serverless entrypoint
 │   ├── app/
 │   │   ├── models/           → SQLAlchemy models
-│   │   ├── routes/           → auth, products, categories, temper_glass, excel, logs, search
+│   │   ├── routes/           → auth, products, categories, temper_glass, excel, logs, search, sales
 │   │   └── utils/            → auth helpers, Excel generation, Supabase storage helpers
 │   ├── config.py
 │   ├── run.py                → local dev entrypoint
