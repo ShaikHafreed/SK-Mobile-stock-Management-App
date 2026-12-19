@@ -153,6 +153,25 @@ class ApiClient {
   Future<Response> getLogs() async =>
       await _dio.get('/logs/');
 
+  // ── SALES BOOK (shop month = 11th to 10th) ──────────
+  Future<Response> getSalesPeriod(String date) async =>
+      await _dio.get('/sales/period',
+          queryParameters: {'date': date});
+
+  Future<Response> getSalesPeriods() async =>
+      await _dio.get('/sales/periods');
+
+  Future<Response> addSalesDay(
+          Map<String, dynamic> data) async =>
+      await _dio.post('/sales/', data: data);
+
+  Future<Response> updateSalesDay(
+          int id, Map<String, dynamic> data) async =>
+      await _dio.put('/sales/$id', data: data);
+
+  Future<Response> deleteSalesDay(int id) async =>
+      await _dio.delete('/sales/$id');
+
   Future<Response> exportExcel(String slug) async =>
       await _dio.get(
         '/excel/export/$slug',

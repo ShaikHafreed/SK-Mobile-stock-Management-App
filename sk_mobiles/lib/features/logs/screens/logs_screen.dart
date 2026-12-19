@@ -55,6 +55,8 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
         return Icons.table_chart;
       case 'auth':
         return Icons.lock;
+      case 'sales':
+        return Icons.menu_book;
       default:
         return Icons.history;
     }
@@ -74,6 +76,8 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
         return Colors.green;
       case 'auth':
         return Colors.indigo;
+      case 'sales':
+        return Colors.deepOrange;
       default:
         return Colors.grey;
     }
