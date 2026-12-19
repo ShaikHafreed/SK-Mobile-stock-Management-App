@@ -26,6 +26,7 @@ Built with `flutter build apk --release` from `sk_mobiles/`; output lands at `sk
 - **Global search** with debounced queries and filter chips
 - **Sales book** — daily sales, PhonePe and profit, with totals per shop month (11th to the 10th of the next month) and across all months
 - **Expenses** — rent, bills and stock purchases by type, with Spent per shop month and in total
+- **Shop summary** — every shop month's money in, spent and left, plus the final amount (Sales + PhonePe + Profit − all expenses)
 - **Activity logs** — full audit trail of who changed what
 - **Auth** — username/password (JWT), Google Sign-In, and phone OTP, with admin/staff roles
 - **Dashboard** — live stock stats, low-stock alerts, quick actions
@@ -50,7 +51,7 @@ Built with `flutter build apk --release` from `sk_mobiles/`; output lands at `sk
 │   ├── api/index.py          → Vercel serverless entrypoint
 │   ├── app/
 │   │   ├── models/           → SQLAlchemy models
-│   │   ├── routes/           → auth, products, categories, temper_glass, excel, logs, search, sales, expenses
+│   │   ├── routes/           → auth, products, categories, temper_glass, excel, logs, search, sales, expenses, summary
 │   │   └── utils/            → auth helpers, Excel generation, Supabase storage helpers
 │   ├── config.py
 │   ├── run.py                → local dev entrypoint

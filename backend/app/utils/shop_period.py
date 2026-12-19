@@ -74,3 +74,53 @@ def sum_amounts(entries):
         total += e.get('amount') or 0
         count += 1
     return {'amount': total, 'count': count}
+
+
+def build_summary(sales_rows, expense_rows):
+    """Combine sales and expenses into one row per shop month.
+
+    sales_rows: dicts with 'date' (a date) and sales/phonepe/profit.
+    expense_rows: dicts with 'date' (a date) and amount.
+    Each month row has sales, phonepe, profit, total (Sales + PhonePe +
+    Profit), spent and net (total - spent). Months are newest first.
+    The overall block adds them up; final_amount = total - spent.
+    """
+    sales_by_month = {}
+    for r in sales_rows:
+        sales_by_month.setdefault(period_start(r['date']), []).append(r)
+    spent_by_month = {}
+    for r in expense_rows:
+        spent_by_month.setdefault(period_start(r['date']), []).append(r)
+
+    months = []
+    for start in sorted(set(sales_by_month) | set(spent_by_month),
+                        reverse=True):
+        t = sum_entries(sales_by_month.get(start, []))
+        s = sum_amounts(spent_by_month.get(start, []))
+        months.append({
+            'start': start.isoformat(),
+            'end': period_end(start).isoformat(),
+            'label': period_label(start),
+            'sales': t['sales'],
+            'phonepe': t['phonepe'],
+            'profit': t['profit'],
+            'total': t['total'],
+            'days': t['days'],
+            'spent': s['amount'],
+            'expense_count': s['count'],
+            'net': t['total'] - s['amount'],
+        })
+
+    t = sum_entries(sales_rows)
+    s = sum_amounts(expense_rows)
+    overall = {
+        'months': len(months),
+        'sales_months': len(sales_by_month),
+        'sales': t['sales'],
+        'phonepe': t['phonepe'],
+        'profit': t['profit'],
+        'total': t['total'],
+        'spent': s['amount'],
+        'final_amount': t['total'] - s['amount'],
+    }
+    return {'months': months, 'overall': overall}
