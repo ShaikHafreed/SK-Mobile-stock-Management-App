@@ -74,6 +74,7 @@ def create_app(config_name='default'):
     from app.routes.logs import logs_bp
     from app.routes.search import search_bp
     from app.routes.sales import sales_bp
+    from app.routes.expenses import expenses_bp
 
     app.register_blueprint(auth_bp,
                            url_prefix='/api/auth')
@@ -91,6 +92,8 @@ def create_app(config_name='default'):
                            url_prefix='/api/search')
     app.register_blueprint(sales_bp,
                            url_prefix='/api/sales')
+    app.register_blueprint(expenses_bp,
+                           url_prefix='/api/expenses')
 
     @app.route('/api/health')
     def health():
