@@ -61,3 +61,16 @@ def sum_entries(entries):
         totals['sales'], totals['phonepe'], totals['profit'])
     totals['days'] = days
     return totals
+
+
+def sum_amounts(entries):
+    """Add up dicts with an 'amount' key (expenses).
+
+    Returns amount (the month's Spent) and count (number of entries).
+    """
+    total = 0
+    count = 0
+    for e in entries:
+        total += e.get('amount') or 0
+        count += 1
+    return {'amount': total, 'count': count}

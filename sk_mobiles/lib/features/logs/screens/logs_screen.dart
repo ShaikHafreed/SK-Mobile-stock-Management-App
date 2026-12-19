@@ -57,6 +57,8 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
         return Icons.lock;
       case 'sales':
         return Icons.menu_book;
+      case 'expenses':
+        return Icons.payments;
       default:
         return Icons.history;
     }
@@ -78,6 +80,8 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
         return Colors.indigo;
       case 'sales':
         return Colors.deepOrange;
+      case 'expenses':
+        return Colors.red;
       default:
         return Colors.grey;
     }

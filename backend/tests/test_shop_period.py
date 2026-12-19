@@ -58,6 +58,13 @@ class ShopPeriodTests(unittest.TestCase):
         self.assertEqual(t['total'], 2050)
         self.assertEqual(t['days'], 2)
 
+    def test_spent(self):
+        rows = [{'amount': 10000}, {'amount': 630}, {'amount': 20000}]
+        s = sp.sum_amounts(rows)
+        self.assertEqual(s['amount'], 30630)
+        self.assertEqual(s['count'], 3)
+        self.assertEqual(sp.sum_amounts([])['amount'], 0)
+
     def test_empty_totals(self):
         t = sp.sum_entries([])
         self.assertEqual(t['total'], 0)

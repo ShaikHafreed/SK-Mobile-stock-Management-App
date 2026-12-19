@@ -108,6 +108,14 @@ backend/tests, run `python -m unittest discover tests` from backend/). API
 reached from the dashboard Sales Book card and the ⋮ menu. Before the live app
 can use it: run `python seed.py` once (db.create_all makes daily_sales), redeploy
 backend, rebuild APK.
+Expenses stage 2 (branch feat/shop-expenses): new `shop_expenses` table (date,
+category, description, amount, notes). Categories are fixed keys in
+backend/app/models/expense.py EXPENSE_CATEGORIES and must match `_categories`
+in sk_mobiles/lib/features/expenses/screens/expenses_screen.dart. API
+/api/expenses (period, periods, descriptions, categories, POST, PUT, DELETE
+admin-only); Spent = sum of expenses dated in the 11th-to-10th month. App
+screen /expenses, from the dashboard Expenses card and the ⋮ menu. Needs
+`python seed.py` once to create the table, then backend redeploy + APK rebuild.
 
 ## Play Store Readiness (2026-07-09) — prepped, submission deferred by user
 - Release keystore generated at C:\Users\shaik\keystores\sr_mobiles_release.jks
@@ -158,8 +166,6 @@ Treat as resolved; it's expected behavior, not a bug.)
 - Push notifications for low stock (flutter_local_notifications)
 - Play Console submission (listing, screenshots, Data Safety form) — user
   will do this themselves when ready; app is fully prepped (see above)
-- Sales Book stage 2: expenses and purchases (rent, current bill, ACT bill,
-  supplier stock buys, accessories) with Spent per 11th-to-10th month
 - Sales Book stage 3: overall summary, final amount = Sales + PhonePe + Profit
   minus all expenses
 - Sales Book stage 4: PDF/Excel export of a month and the summary; import of

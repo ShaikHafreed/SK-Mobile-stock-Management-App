@@ -13,6 +13,7 @@ import '../../features/barcode/screens/barcode_screen.dart';
 import '../../features/billing/screens/billing_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/sales/screens/sales_screen.dart';
+import '../../features/expenses/screens/expenses_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authProvider);
@@ -101,6 +102,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/sales',
         builder: (ctx, state) =>
             const SalesScreen(),
+      ),
+      GoRoute(
+        path: '/expenses',
+        builder: (ctx, state) =>
+            const ExpensesScreen(),
       ),
     ],
   );
