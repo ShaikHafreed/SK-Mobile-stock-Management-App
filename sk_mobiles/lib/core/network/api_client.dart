@@ -198,6 +198,18 @@ class ApiClient {
   Future<Response> getShopSummary() async =>
       await _dio.get('/summary/');
 
+  Future<Response> exportShopRecords() async =>
+      await _dio.get(
+        '/summary/export',
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: {
+            'X-API-Key': AppConstants.apiKey,
+            'ngrok-skip-browser-warning': 'true',
+          },
+        ),
+      );
+
   Future<Response> exportExcel(String slug) async =>
       await _dio.get(
         '/excel/export/$slug',
