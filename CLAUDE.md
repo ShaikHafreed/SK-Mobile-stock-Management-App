@@ -122,6 +122,15 @@ backend/app/utils/shop_period.py, tested): each month's Total (Sales + PhonePe
 + Profit), Spent and Left; overall totals and final amount = Total - all Spent.
 No new table. App screen /summary, from the dashboard Shop Summary card and ⋮
 menu. Needs backend redeploy + APK rebuild.
+Shop records Excel stage 4 (branch feat/shop-records-export-import):
+GET /api/summary/export (xlsx: Summary, Sales, Expenses sheets) behind the
+download icon on the Shop Summary screen; POST /api/summary/import (admin,
+form field "file", ?dry_run=true) and backend/import_shop_records.py
+(`python import_shop_records.py file.xlsx --dry-run`, then without
+--dry-run) load Sales (Date, Sales, PhonePe, Profit, Notes) and Expenses
+(Date, Type, Paid to, Amount, Notes) sheets; existing days / identical
+expenses are skipped, never overwritten. Logic in
+backend/app/utils/shop_records_io.py (tested) and shop_records_db.py.
 
 ## Play Store Readiness (2026-07-09) — prepped, submission deferred by user
 - Release keystore generated at C:\Users\shaik\keystores\sr_mobiles_release.jks
@@ -172,8 +181,6 @@ Treat as resolved; it's expected behavior, not a bug.)
 - Push notifications for low stock (flutter_local_notifications)
 - Play Console submission (listing, screenshots, Data Safety form) — user
   will do this themselves when ready; app is fully prepped (see above)
-- Sales Book stage 4: PDF/Excel export of a month and the summary; import of
-  existing records
 - Sales history / bill records saved in DB (new bills table + routes)
 - Dashboard sales analytics (charts)
 - Multi-user roles enforcement (admin vs staff permissions in UI)

@@ -27,6 +27,7 @@ Built with `flutter build apk --release` from `sk_mobiles/`; output lands at `sk
 - **Sales book** — daily sales, PhonePe and profit, with totals per shop month (11th to the 10th of the next month) and across all months
 - **Expenses** — rent, bills and stock purchases by type, with Spent per shop month and in total
 - **Shop summary** — every shop month's money in, spent and left, plus the final amount (Sales + PhonePe + Profit − all expenses)
+- **Shop records Excel** — one-tap export of the summary, sales and expenses; import of past records from the same Excel layout (`backend/import_shop_records.py`)
 - **Activity logs** — full audit trail of who changed what
 - **Auth** — username/password (JWT), Google Sign-In, and phone OTP, with admin/staff roles
 - **Dashboard** — live stock stats, low-stock alerts, quick actions

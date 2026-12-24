@@ -1,6 +1,10 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:open_file/open_file.dart';
+import 'package:path_provider/path_provider.dart';
+import '../../../core/network/api_client.dart';
 import '../../../models/shop_summary_model.dart';
 import '../providers/summary_provider.dart';
 
@@ -20,10 +24,64 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
   static const _spentColor = Color(0xFFC62828);
   static const _plusColor = Color(0xFF2E7D32);
 
+  bool _exporting = false;
+
   @override
   void initState() {
     super.initState();
     Future.microtask(() => ref.read(summaryProvider.notifier).load());
+  }
+
+  /// Saves Summary, Sales and Expenses sheets as one Excel file in
+  /// Downloads (same way as the Excel Reports screen).
+  Future<void> _exportExcel() async {
+    setState(() => _exporting = true);
+    try {
+      final response = await ApiClient().exportShopRecords();
+      final bytes = response.data as List<int>;
+
+      Directory dir;
+      if (Platform.isAndroid) {
+        dir = Directory('/storage/emulated/0/Download');
+        if (!await dir.exists()) {
+          dir = await getApplicationDocumentsDirectory();
+        }
+      } else {
+        dir = await getApplicationDocumentsDirectory();
+      }
+
+      final stamp = DateFormat('yyyy-MM-dd_HHmm').format(DateTime.now());
+      final filename = 'SRMobiles_Shop_Records_$stamp.xlsx';
+      final filePath = '${dir.path}/$filename';
+      await File(filePath).writeAsBytes(bytes, flush: true);
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Saved to Downloads/$filename'),
+            backgroundColor: Colors.green,
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+            action: SnackBarAction(
+              label: 'OPEN',
+              textColor: Colors.white,
+              onPressed: () => OpenFile.open(filePath),
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Export failed. Check the internet and try again.'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
   }
 
   String _rs(double value) {
@@ -45,6 +103,18 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
       appBar: AppBar(
         title: const Text('Shop Summary'),
         actions: [
+          IconButton(
+            tooltip: 'Export to Excel',
+            icon: _exporting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white),
+                  )
+                : const Icon(Icons.file_download),
+            onPressed: _exporting ? null : _exportExcel,
+          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: notifier.load,
