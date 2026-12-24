@@ -300,6 +300,28 @@ class _DashboardScreenState
               PopupMenuItem(
                 child: ListTile(
                   leading: const Icon(
+                      Icons.account_balance_wallet,
+                      color: Colors.green),
+                  title: Text(
+                    'Shop Summary',
+                    style: TextStyle(
+                        color: isDark
+                            ? Colors.white
+                            : Colors.black87),
+                  ),
+                  contentPadding:
+                      EdgeInsets.zero,
+                  dense: true,
+                ),
+                onTap: () => Future.delayed(
+                  const Duration(
+                      milliseconds: 100),
+                  () => context.push('/summary'),
+                ),
+              ),
+              PopupMenuItem(
+                child: ListTile(
+                  leading: const Icon(
                       Icons.receipt,
                       color: Colors.orange),
                   title: Text(
@@ -805,6 +827,91 @@ class _DashboardScreenState
                               ),
                               Text(
                                 'Rent, bills and stock purchases',
+                                style: TextStyle(
+                                    color: Colors
+                                        .white70,
+                                    fontSize: 12),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                            Icons.arrow_forward_ios,
+                            color: Colors.white70,
+                            size: 16),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+
+                // ── SHOP SUMMARY ──────────────
+                GestureDetector(
+                  onTap: () =>
+                      context.push('/summary'),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      gradient:
+                          const LinearGradient(
+                        colors: [
+                          Color(0xFF2E7D32),
+                          Color(0xFF66BB6A),
+                        ],
+                      ),
+                      borderRadius:
+                          BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(
+                                  0xFF2E7D32)
+                              .withValues(alpha: 0.3),
+                          blurRadius: 12,
+                          offset:
+                              const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding:
+                              const EdgeInsets.all(
+                                  10),
+                          decoration: BoxDecoration(
+                            color: Colors.white
+                                .withValues(
+                                    alpha: 0.2),
+                            borderRadius:
+                                BorderRadius.circular(
+                                    10),
+                          ),
+                          child: const Icon(
+                              Icons.account_balance_wallet,
+                              color: Colors.white,
+                              size: 24),
+                        ),
+                        const SizedBox(width: 14),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment:
+                                CrossAxisAlignment
+                                    .start,
+                            children: [
+                              Text(
+                                'Shop Summary',
+                                style: TextStyle(
+                                  color:
+                                      Colors.white,
+                                  fontWeight:
+                                      FontWeight
+                                          .bold,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              Text(
+                                'Every month and the final amount',
                                 style: TextStyle(
                                     color: Colors
                                         .white70,

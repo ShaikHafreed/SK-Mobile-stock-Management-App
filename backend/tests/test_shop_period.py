@@ -65,6 +65,36 @@ class ShopPeriodTests(unittest.TestCase):
         self.assertEqual(s['count'], 3)
         self.assertEqual(sp.sum_amounts([])['amount'], 0)
 
+    def test_summary(self):
+        sales = [
+            {'date': date(2026, 3, 9), 'sales': 1000, 'phonepe': 100,
+             'profit': 300},
+            {'date': date(2026, 3, 12), 'sales': 500, 'phonepe': 0,
+             'profit': 150},
+        ]
+        expenses = [
+            {'date': date(2026, 3, 10), 'amount': 400},
+            {'date': date(2026, 4, 15), 'amount': 2000},
+        ]
+        result = sp.build_summary(sales, expenses)
+        labels = [m['label'] for m in result['months']]
+        self.assertEqual(labels, ['11 Apr - 10 May 2026',
+                                  '11 Mar - 10 Apr 2026',
+                                  '11 Feb - 10 Mar 2026'])
+        feb = result['months'][2]
+        self.assertEqual(feb['total'], 1400)
+        self.assertEqual(feb['spent'], 400)
+        self.assertEqual(feb['net'], 1000)
+        apr = result['months'][0]
+        self.assertEqual(apr['total'], 0)
+        self.assertEqual(apr['net'], -2000)
+        o = result['overall']
+        self.assertEqual(o['months'], 3)
+        self.assertEqual(o['sales_months'], 2)
+        self.assertEqual(o['total'], 2050)
+        self.assertEqual(o['spent'], 2400)
+        self.assertEqual(o['final_amount'], -350)
+
     def test_empty_totals(self):
         t = sp.sum_entries([])
         self.assertEqual(t['total'], 0)

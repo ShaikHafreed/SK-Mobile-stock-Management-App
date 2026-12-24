@@ -116,6 +116,12 @@ in sk_mobiles/lib/features/expenses/screens/expenses_screen.dart. API
 admin-only); Spent = sum of expenses dated in the 11th-to-10th month. App
 screen /expenses, from the dashboard Expenses card and the ⋮ menu. Needs
 `python seed.py` once to create the table, then backend redeploy + APK rebuild.
+Shop Summary stage 3 (branch feat/shop-summary): GET /api/summary/ combines
+daily_sales and shop_expenses per 11th-to-10th month (build_summary in
+backend/app/utils/shop_period.py, tested): each month's Total (Sales + PhonePe
++ Profit), Spent and Left; overall totals and final amount = Total - all Spent.
+No new table. App screen /summary, from the dashboard Shop Summary card and ⋮
+menu. Needs backend redeploy + APK rebuild.
 
 ## Play Store Readiness (2026-07-09) — prepped, submission deferred by user
 - Release keystore generated at C:\Users\shaik\keystores\sr_mobiles_release.jks
@@ -166,8 +172,6 @@ Treat as resolved; it's expected behavior, not a bug.)
 - Push notifications for low stock (flutter_local_notifications)
 - Play Console submission (listing, screenshots, Data Safety form) — user
   will do this themselves when ready; app is fully prepped (see above)
-- Sales Book stage 3: overall summary, final amount = Sales + PhonePe + Profit
-  minus all expenses
 - Sales Book stage 4: PDF/Excel export of a month and the summary; import of
   existing records
 - Sales history / bill records saved in DB (new bills table + routes)

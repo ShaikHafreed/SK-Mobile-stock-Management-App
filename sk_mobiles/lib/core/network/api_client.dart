@@ -194,6 +194,10 @@ class ApiClient {
   Future<Response> deleteExpense(int id) async =>
       await _dio.delete('/expenses/$id');
 
+  // ── SHOP SUMMARY (every month + final amount) ───────
+  Future<Response> getShopSummary() async =>
+      await _dio.get('/summary/');
+
   Future<Response> exportExcel(String slug) async =>
       await _dio.get(
         '/excel/export/$slug',
